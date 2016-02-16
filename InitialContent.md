@@ -1,4 +1,4 @@
-Now is the time to pull the iWatchDevelopment repository into a new directory. The `'master/origin'` branch will contain an identical project to that which you created in [Base Project Setup](BaseProjectSetup.md).  The tutorial will commence from that *'known'* point. 
+Now is the time to pull the iWatchDevelopment repository into a new directory. The `'master/origin'` branch will contain an identical project to that which you created in [Base Project Setup](BaseProjectSetup).  The tutorial will commence from that *'known'* point. 
 
 Pull from:
 
