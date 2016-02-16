@@ -26,6 +26,14 @@ The iWatch simulation will be a black with current time shown; the iPhone app wi
 
 [![Play initial simulation](media/InitialSimulation.png)](https://youtu.be/zX6ysHJbHX0)
 
+Back in Xcode, note in the left panel that there are two related 'groups' to a iWatch app:
+ 
+![Two iWatch Groups](media/WatchFolders.png)
+
+[Apple's Programming Guide](https://developer.apple.com/library/ios/documentation/General/Conceptual/WatchKitProgrammingGuide/index.html) has a nice section explaining this relationship and how they relate to the an iWatch's lifecycle where the Watch App group holds the code that initiates the app and the WebKit Extension activates after the initial screen is presented:
+ 
+ ![WatchApp and Watch Kit Extension](media/WatchAppWatchKitExt.png)
+
 Look to menu in simulator for hardware things to do to the watch.
 
 An account is needed if you are going to deploy your app to an actual device instead of just developing using Xcode device simulation.  Open Setting/Accounts to add account using your iCloud account (free!):
