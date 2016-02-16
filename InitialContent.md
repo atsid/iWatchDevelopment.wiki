@@ -5,7 +5,7 @@ Once pulled, open Xcode and at the invite, enter one of the following protocol a
 * HTTPS: https://github.com/atsid/iWatchDevelopment.git
 * SSH: git@github.com:atsid/iWatchDevelopment.git
 
-[![Check out from Xcode](media/Check_Out.png)](ttps://youtu.be/rtmsvfXNC0s)
+[![Check out from Xcode](media/Check_Out.png)](https://youtu.be/rtmsvfXNC0s)
 
 
 
