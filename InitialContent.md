@@ -7,4 +7,18 @@ Open Xcode and at the invite, select the **'Check out existing project'** option
 
 [![Check out from Xcode](media/Check_Out.png)](https://youtu.be/CGnPuS2vde4)
 
-Test running the iWatch simulation yourself as shown in the video to make sure everything is working as expected.
+Test run the iWatch simulation yourself as shown in the video to make sure everything is working for you as expected.
+
+Download this icon:
+ 
+ ![ATS A 80x70](media/ATS%20A%2080x70.png)
+   
+This icon is going to be shown on the initial screen. From [Apple's Programming Guide](https://developer.apple.com/library/ios/documentation/General/Conceptual/WatchKitProgrammingGuide/index.html); [Watch App Architecture](https://developer.apple.com/library/ios/documentation/General/Conceptual/WatchKitProgrammingGuide/DesigningaWatchKitApp.html), we know that the group assets that this icon belongs is the FlightWatch App group:
+ 
+ ![App Assents](media/App%20Assets_xcassets.png)
+ 
+ Add it to the project project's assets:
+
+ [![Add App Asset](media/Add%20App%20Asset.png)](https://youtu.be/VF81Ai9WoSs)
+ 
+ 

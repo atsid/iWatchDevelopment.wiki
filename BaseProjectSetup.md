@@ -31,7 +31,7 @@ Back in Xcode, note in the left panel that there are two related 'groups' to a i
  
 ![Two iWatch Groups](media/WatchFolders.png)
 
-[Apple's Programming Guide](https://developer.apple.com/library/ios/documentation/General/Conceptual/WatchKitProgrammingGuide/index.html) has a nice section explaining this relationship and how they relate to the an iWatch's lifecycle where the Watch App group holds the code that initiates the app and the WebKit Extension activates after the initial screen is presented:
+[Apple's Programming Guide](https://developer.apple.com/library/ios/documentation/General/Conceptual/WatchKitProgrammingGuide/index.html) has a [nice section](https://developer.apple.com/library/ios/documentation/General/Conceptual/WatchKitProgrammingGuide/DesigningaWatchKitApp.html) explaining this relationship and how they relate to the an iWatch's lifecycle where the Watch App group holds the code that initiates the app and the WebKit Extension activates after the initial screen is presented:
  
  ![WatchApp and Watch Kit Extension](media/WatchAppWatchKitExt.png)
 
