@@ -1,4 +1,5 @@
 # Base Project Setup
+> *Don't pull the related iWatchDevelopment project yet. In due time...*
 
 Download [XCode](https://itunes.apple.com/us/app/xcode/id497799835?mt=12) from Apps.app. 
 
