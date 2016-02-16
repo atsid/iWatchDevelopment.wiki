@@ -20,7 +20,12 @@ In the dialog box that pops up, name the simulator iPhone 6 – 42mm, change Dev
 
 *Click ▶ button to 'play' simulation.*
 
+![Play Simulation Device](media/PlaySimulation.png)
+
 The iWatch simulation will be a black with current time shown; the iPhone app will be white as no content as been added as yet.
+
+[![Create New Watch App](media/InitialSimulation.png)](media/NewWatchProject.png)](https://youtu.be/zX6ysHJbHX0)
+)
 
 Look to menu in simulator for hardware things to do to the watch.
 
