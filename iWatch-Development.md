@@ -9,7 +9,9 @@ When creating an app for watchOS, you are actually creating at app for both the 
 
 There are currently 2 different sized of iWatches: 1) 38mm, 2) 42mm. A real world app should accommodate both equally well, but it is probably best to start with the size watch you own.
 
-An account is needed if you are going to deploy your app to an actual device instead of just developing using Xcode device simulation.  Open [Setting/Accounts](media/AddAccount.png) to enter your iCloud account (free!).
+An account is needed if you are going to deploy your app to an actual device instead of just developing using Xcode device simulation.  Open Setting/Accounts to add account using your iCloud account (free!):
+
+![Create New Account](media/AddAccount.png).
 
 Look to menu in simulator for hardware things to do to the watch.
 
