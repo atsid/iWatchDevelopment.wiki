@@ -7,3 +7,4 @@ Open Xcode and at the invite, select the **'Check out existing project'** option
 
 [![Check out from Xcode](media/Check_Out.png)](https://youtu.be/CGnPuS2vde4)
 
+Test running the iWatch simulation yourself as shown in the video to make sure everything is working as expected.
