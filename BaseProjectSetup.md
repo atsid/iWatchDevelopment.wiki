@@ -35,7 +35,7 @@ Back in Xcode, note in the left panel that there are two related 'groups' to a i
  
  ![WatchApp and Watch Kit Extension](media/WatchAppWatchKitExt.png)
 
-Look to menu in simulator for hardware things to do to the watch.
+Look to the iWatch Simulator's Hardware menu interact with the simulation.
 
 An account is needed if you are going to deploy your app to an actual device instead of just developing using Xcode device simulation.  Open Setting/Accounts to add account using your iCloud account (free!):
 
