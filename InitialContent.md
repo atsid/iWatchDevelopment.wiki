@@ -21,11 +21,42 @@ Next, from the `WatchKit App` group, open up `Interface.storyboard`, select the 
 
 [![Delete SB Controller](media/Delete%20SB%20Controller.png)](https://youtu.be/nvHuUi4E5Kg)
 
+## Add Icon Asset
+
+Download this icon:
+ 
+ ![ATS A 80x70](media/ATS%20A%2080x70.png)
+   
+This icon is going to be shown on the initial screen. From [Apple's Programming Guide](https://developer.apple.com/library/ios/documentation/General/Conceptual/WatchKitProgrammingGuide/index.html); [Watch App Architecture](https://developer.apple.com/library/ios/documentation/General/Conceptual/WatchKitProgrammingGuide/DesigningaWatchKitApp.html), we know that the group assets that this icon belongs is the FlightWatch App group:
+ 
+ ![App Assents](media/App%20Assets_xcassets.png)
+ 
+ Add the icon to the project project's assets:
+
+ [![Add App Asset](media/Add%20App%20Asset.png)](https://youtu.be/VF81Ai9WoSs)
+ 
 ## Add InterfaceController to WebKit App Storyboard
+
+Open Watch\Interface.storyboard, and drag an Interface Controller from the Object Library onto the storyboard canvas. With the interface controller selected, open the Attributes Inspector and set Identifier to Flight and check Is Initial Controller:
 
 [![Add InterfaceController to Storyboard](media/AddInterfaceControllerToWebKitApp.png)](https://youtu.be/APulgl_drIs)
 
-Open Watch\Interface.storyboard, and drag an Interface Controller from the Object Library onto the storyboard canvas. With the interface controller selected, open the Attributes Inspector and set Identifier to Flight and check Is Initial Controller:
+You set the identifier so you can refer to the interface controller in code. Checking Is Initial Controller simply informs WatchKit that this is the interface controller you want to display when the watch app first launches.
+
+*The following 4 steps are demoed in the video that follows the steps...*
+
+1. drag a Group from the Object Library onto the interface controller. 
+
+    > *Although it doesn’t look much now, this group will eventually <br>contain the Air ATS logo, flight number, and route.*
+
+1. With the new group selected, head over to the Attributes Inspector and change Insets to Custom. This will reveal four extra text boxes where you can manually set the insets for the top, bottom, left, and right of the group. Change Top to 6 giving the layout group a little extra padding at the top.
+
+1. drag an Image into the group from the Object Library (really, an image holder). Make sure it’s a child of the group, rather than a sibling.
+
+1. use the Image Attributes Inspector, choose the ATS image from the drop down list. Set the image size to a 'fixed' 40x40px:
+
+[![Add ATS Icon to Storyboard](media/AddIconToStoryboardController.png)](https://youtu.be/PkuYJCRDkc4)
+
 
 ## Add WatchConnectivity Framework
 
@@ -100,20 +131,6 @@ Download this [Flight.swift file](code/Flight.swift) to add to FlightWatch Watch
 
 [![Add Flight Module](media/AddFlightModule.png)](https://youtu.be/xrPp5iBxVhA)
 
-## Add Icon Asset
-
-Download this icon:
- 
- ![ATS A 80x70](media/ATS%20A%2080x70.png)
-   
-This icon is going to be shown on the initial screen. From [Apple's Programming Guide](https://developer.apple.com/library/ios/documentation/General/Conceptual/WatchKitProgrammingGuide/index.html); [Watch App Architecture](https://developer.apple.com/library/ios/documentation/General/Conceptual/WatchKitProgrammingGuide/DesigningaWatchKitApp.html), we know that the group assets that this icon belongs is the FlightWatch App group:
- 
- ![App Assents](media/App%20Assets_xcassets.png)
- 
- Add the icon to the project project's assets:
-
- [![Add App Asset](media/Add%20App%20Asset.png)](https://youtu.be/VF81Ai9WoSs)
- 
 ## Add Mock Test Data
  
 One would expect that data for you app would be obtained from a web service via your iPhone.
