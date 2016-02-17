@@ -21,6 +21,12 @@ Next, from the `WatchKit App` group, open up `Interface.storyboard`, select the 
 
 [![Delete SB Controller](media/Delete%20SB%20Controller.png)](https://youtu.be/nvHuUi4E5Kg)
 
+## Add InterfaceController to WebKit App Storyboard
+
+[![Add InterfaceController to Storyboard](media/AddInterfaceControllerToWebKitApp.png)](https://youtu.be/APulgl_drIs)
+
+Open Watch\Interface.storyboard, and drag an Interface Controller from the Object Library onto the storyboard canvas. With the interface controller selected, open the Attributes Inspector and set Identifier to Flight and check Is Initial Controller:
+
 ## Add WatchConnectivity Framework
 
 Open the project’s `General` settings and click the add button under `Linked Frameworks and Libraries`. Then enter `WatchConnectivity` and select the framework:
