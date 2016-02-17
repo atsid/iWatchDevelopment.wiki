@@ -62,7 +62,9 @@ You set the identifier so you can refer to the interface controller in code. Che
 
 Open the project’s `General` settings and click the add button under `Linked Frameworks and Libraries`. Then enter `WatchConnectivity` and select the framework:
 
-[![Add WatchConnectivity FM](media/AddWatchConnectivityFM.png)](https://youtu.be/y2nPPtL_YuI)
+[
+![Add WatchConnectivity FM](media/AddWatchConnectivityFM.png)
+](https://youtu.be/y2nPPtL_YuI)
 
 ### Establish communication from iOS App to WatchKit App
 
@@ -70,7 +72,9 @@ Open the project’s `General` settings and click the add button under `Linked F
 
 In the ViewController class, import the WatchConnectivity class and add a declaration to implement the WCSessionDelegate protocol:
 
-[![Add WSSession to iOS ViewController](media/AddWSSessionToiOSViewController.png)](https://youtu.be/AuK13L7e2LA)
+[!
+[Add WSSession to iOS ViewController](media/AddWSSessionToiOSViewController.png)
+](https://youtu.be/AuK13L7e2LA)
 
 #### Create new FlightWatch FlightInterfaceController
 
