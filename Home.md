@@ -1,10 +1,10 @@
-Welcome to the iWatchDevelopment tutorial wiki!
+# Welcome!
 
-This wiki will walk you through the creation of an iWatch app using the Xcode IDE. The tutorial references code found within the iWatchDevelopment repository, however the first part will instruct you on how to create an iWatch app in Xcode yourself, so *don't 'pull'* the repository just yet as the *[Base Project Setup](BaseProjectSetup)* section will walk you through creating a project from Xcode.
+This tutorial will walk you through the creation of an iWatch app using the Xcode IDE. The tutorial references code found within the [iWatchDevelopment repository](https://github.com/atsid/iWatchDevelopment), however the first part will instruct you on how to create an iWatch app in Xcode yourself, so *don't 'pull'* the repository just yet as the *[Base Project Setup](BaseProjectSetup)* section will walk you through creating a project from Xcode.
 
-At the start of the *[Add Initial Content](InitialContent)* section, you will be asked to leverage Xcode to **`Check out an existing project`**. We will refer to the iWatchDevelopment repository for that project.
+At the start of the *[Add Initial Content](InitialContent)* section, `git` repository references to the [iWatchDevelopment repository](https://github.com/atsid/iWatchDevelopment) will be provided to leverage Xcode to **`Check out an existing project`**.
 
-The repository contains branches for each section in this tutorial. By working from the iWatchDevelopment repository you can choose to work through each section experimenting as you wish with confidence that should something go ary, you can always pull a section's branch to restart from a known-to-work point that isn't the very beginning.
+The repository contains branches for each section in this tutorial. By working from the [iWatchDevelopment repository](https://github.com/atsid/iWatchDevelopment) you can choose to work through each section experimenting as you wish with confidence that should something go ary, you can always pull a section's branch to restart from a known-to-work point that isn't the very beginning.
 
 *This tutorial is a mashup of two online tutorials:*
 
@@ -14,4 +14,8 @@ The repository contains branches for each section in this tutorial. By working f
 
 # The iWatch Tutorial
 1. [Base Project Setup](BaseProjectSetup)
-1. [Add Initial Content](InitialContent)
+1. [Add Initial Content](InitialContent) (`'master/origin'`)
+
+**Tutorial Editors!** Although the tutorial 'Wiki' access on GitHub is adjacent to the code repository, the wiki content is actually an entirely separate repository. If you wish to leverage your favorite Markdown editor locally and offline, checkout the tutorial using this `git` address:
+
+> `https://github.com/atsid/iWatchDevelopment.wiki.git`
