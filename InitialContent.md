@@ -27,7 +27,7 @@ Open the project’s `General` settings and click the add button under `Linked F
 
 [![Add WatchConnectivity FM](media/AddWatchConnectivityFM.png)](https://youtu.be/y2nPPtL_YuI)
 
-### Establish communication between iOS App and the WatchKit App
+### Establish communication from iOS App to WatchKit App
 
 #### Add a WCSession to FlightWatch iOS ViewController
 
