@@ -6,6 +6,7 @@ For this section, we will start leveraging the [iWatchDevelopment repository](ht
 This section will setup the basic communication between the iOS app and the iWatch App including the watch's UI layout.  At the end section, what will be presented a static 'look' of the app on the watch.  Dynamic interaction will follow in subsequent sections.
   
 ## Go!
+
 Open Xcode and at the invite, select the **'Check out existing project'** option. When the **Check Out** dialog pops open, enter one of the following protocol addresses to pull the iWatchDevelopment repository:
 
 * HTTPS: https://github.com/atsid/iWatchDevelopment.git
@@ -59,7 +60,7 @@ You set the identifier so you can refer to the interface controller in code. Che
 
 1. use the Image Attributes Inspector, choose the ATS image from the drop down list. Set the image size to a 'fixed' 40x40px:
 
-[![Add ATS Icon to Storyboard](media/AddIconToStoryboardController.png)](https://youtu.be/PkuYJCRDkc4)
+[![Add ATS Icon to Storyboard](media/AddIconToStoryboardController.png)](https://youtu.be/StATzkh2yB8)
 
 ## Layout (the rest...)
 
@@ -94,7 +95,6 @@ Drag a new group from the Object Library into the lower group, this time making 
 
 > ![Layout3](media/LayoutTree.png)
 
-
 Using the Attributes Inspector, set Text to Gate 1A for the left label. For the right label, set Text to Seat 64A and set the Horizontal alignment to Right.
 The completed interface should now look like the following:
 
@@ -114,13 +114,13 @@ Open the project’s `General` settings and click the add button under `Linked F
 
 In the ViewController class, import the WatchConnectivity class and add a declaration to implement the WCSessionDelegate protocol:
 
-[!
-[Add WSSession to iOS ViewController](media/AddWSSessionToiOSViewController.png)
+[
+![Add WSSession to iOS ViewController](media/AddWSSessionToiOSViewController.png)
 ](https://youtu.be/AuK13L7e2LA)
 
-#### Create new FlightWatch FlightInterfaceController
+#### Create new FlightWatch WatchKit Extension FlightInterfaceController
 
-The origonal Watch ViewController was 'cleaned up' above.  Let's create a new one that is specialized for this app.
+The original Watch ViewController was 'cleaned up' above.  Let's create a new one that is specialized for this app.
 
 ##### Creating the FlightInterfaceController
 Right-click on the Watch Extension group in the Project Navigator and choose `New File…`. In the dialog that appears select `watchOS\Source\WatchKit Class` and click Next. Name the new class `FlightInterfaceController`, and make sure it’s subclassing `WKInterfaceController` and that Language is set to `Swift`.
@@ -129,8 +129,9 @@ Right-click on the Watch Extension group in the Project Navigator and choose `Ne
 
 Now add the code that specializes the new controller for Flight operations and establishing communication with the iOS App:
 
-[![Add FlightInterfaceController](media/AddNewFlightInterfaceController.png)](https://youtu.be/0ZfxUej0PeA)
-
+[
+![Add FlightInterfaceController](media/AddNewFlightInterfaceController.png)
+](https://youtu.be/0ZfxUej0PeA)
 
 ```
 import WatchConnectivity
@@ -176,6 +177,41 @@ It’s important to note that activating the session in viewDidLoad can result i
 Download this [Flight.swift file](code/Flight.swift) to add to FlightWatch WatchKit Extensions Group.
 
 [![Add Flight Module](media/AddFlightModule.png)](https://youtu.be/xrPp5iBxVhA)
+
+## Assign and Relate new FlightInterfaceController to App
+
+### Assign FlightInterfaceController
+
+The new FlightInterfaceController needs to be related to the FlightWatch WatchKit App controller we created in it's storyboard.  Go back to the storyboard, select the layout we created, select the Identity Inspector, and set the Custom Class to `FlightInterfaceController`:
+ 
+![Assign Flight Interface Controller](media/AssignFlightInterfaceController.png)
+ 
+### Relate Labels to FlightInterfaceController fields
+ 
+A series of variables in the FlightInterfaceController were added above with an 'outlet' designation:
+
+```
+    @IBOutlet var flightLabel: WKInterfaceLabel!
+    @IBOutlet var routeLabel: WKInterfaceLabel!
+    ...
+    @IBOutlet var seatLabel: WKInterfaceLabel!
+```   
+
+It is these 'outlet variables that need to be related to the labels in the outlet.  There are 2 ways to drag-and-drop to create those relationships: 1) from a drop-down context menu on the storyboard controller or, 2) using the ```Assistant Editor``` containing the FlightInterfaceController.swift code.
+
+The next video below will show both drag-and-drop ways, but in the end, the following relationships need to be made:
+
+* ```boardingLabel```: AA123 Boards
+* ```boardTimeLabel```: 15:06
+* ```flightLabel```: Flight 123
+* ```gateLabel```: Gate 1A
+* ```routeLabel```: MAN to SFO
+* ```seatLabel```: Seat 64A
+* ```statusLabel```: On time
+
+[
+![Label Controller Relationships](media/LabelControllerRelationships.png)
+](https://youtu.be/6D736-JSEl8)
 
 ## Add Mock Test Data
  
