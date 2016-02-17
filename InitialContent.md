@@ -1,7 +1,11 @@
 # Add Content to Project
 
-For this section, we will start leveraging the iWatchDevelopment repository instead of the project you created from scratch in Base Project Setup](BaseProjectSetup). The `'master/origin'` branch will contain an identical project to that which you were instructed to create in that initial section.  This section of the tutorial will commence from that *'known'* point. 
+## Intro
+For this section, we will start leveraging the [iWatchDevelopment repository](https://github.com/atsid/iWatchDevelopment) instead of the project you created from scratch in Base Project Setup](BaseProjectSetup). The `'master/origin'` branch will contain an identical project to that which you were instructed to create in that [initial section](BaseProjectSetup).  This section of the tutorial will commence from that *'known'* point. Each 'next' section will have a branch containing  working code developed from previous sections.
 
+This section will setup the basic communication between the iOS app and the iWatch App including the watch's UI layout.  At the end section, what will be presented a static 'look' of the app on the watch.  Dynamic interaction will follow in subsequent sections.
+  
+## Go!
 Open Xcode and at the invite, select the **'Check out existing project'** option. When the **Check Out** dialog pops open, enter one of the following protocol addresses to pull the iWatchDevelopment repository:
 
 * HTTPS: https://github.com/atsid/iWatchDevelopment.git
@@ -35,7 +39,7 @@ This icon is going to be shown on the initial screen. From [Apple's Programming 
 
  [![Add App Asset](media/Add%20App%20Asset.png)](https://youtu.be/VF81Ai9WoSs)
  
-## Add InterfaceController to WebKit App Storyboard
+## webkit App Storyboard InterfaceController (& some UI layout)
 
 Open Watch\Interface.storyboard, and drag an Interface Controller from the Object Library onto the storyboard canvas. With the interface controller selected, open the Attributes Inspector and set Identifier to Flight and check Is Initial Controller:
 
@@ -47,7 +51,7 @@ You set the identifier so you can refer to the interface controller in code. Che
 
 1. drag a Group from the Object Library onto the interface controller. 
 
-    > *Although it doesn’t look much now, this group will eventually <br>contain the Air ATS logo, flight number, and route.*
+    > *Although it doesn't look much now, this group will eventually <br>contain the Air ATS logo, flight number, and route.*
 
 1. With the new group selected, head over to the Attributes Inspector and change Insets to Custom. This will reveal four extra text boxes where you can manually set the insets for the top, bottom, left, and right of the group. Change Top to 6 giving the layout group a little extra padding at the top.
 
@@ -57,6 +61,44 @@ You set the identifier so you can refer to the interface controller in code. Che
 
 [![Add ATS Icon to Storyboard](media/AddIconToStoryboardController.png)](https://youtu.be/PkuYJCRDkc4)
 
+## Layout (the rest...)
+
+Drag another group into the existing group, making sure it appears to the right of the image, and set its Layout to Vertical using the Attributes Inspector. Also change Spacing to 0 and Width to Size to Fit Content. Then drag two labels into the new group, positioning one underneath the other:
+
+> ![Layout0](media/Layout0.png)
+
+
+Select the upper label and using the Attributes Inspector, set Text to Flight 123 and Text Color to #FA114F.
+Then select the lower label and set its Text to MAN to SFO. Your interface controller should now look like the following:
+
+> ![Layout1](media/Layout1.png)
+
+This text is simply placeholder text that’ll be replaced when you hook the interface up to its controller class.
+Next, drag another group onto the interface controller, but this time make sure its a sibling of the very first group you added. If you can’t get the group positioned at the correct place in the hierarchy then use the Document Outline instead.
+
+With this new group selected, set its Layout to Vertical and Spacing to 0.
+Now, drag three labels into this new group:
+
+> ![Layout2](media/Layout2.png)
+
+Make sure the labels are inside the group, not siblings of the group!
+Select the top label and use the Attributes Inspector to change its Text to AA123 Boards.
+With the middle label selected, change its Text to 15:06. Also change Text Color to #FA114F, and Font to System, with a style of Regular and a size of 54.0. Finally, change Height to Fixed, with a value of 44.
+Select the bottom label and change its Text to On time and Text Color to #04DE71.
+Your interface controller should now look like the following:
+
+> ![Layout3](media/Layout3.png)
+
+You’ve now just one more group to add before you can create the outlets and have this interface display some real data.
+Drag a new group from the Object Library into the lower group, this time making sure it’s a child rather than a sibling, and that it’s positioned at the very bottom of the containing group. Then add two labels to it. Your complete interface object hierarchy should now look like this:
+
+> ![Layout3](media/LayoutTree.png)
+
+
+Using the Attributes Inspector, set Text to Gate 1A for the left label. For the right label, set Text to Seat 64A and set the Horizontal alignment to Right.
+The completed interface should now look like the following:
+
+> ![Layout3](media/Layout4.png)
 
 ## Add WatchConnectivity Framework
 
