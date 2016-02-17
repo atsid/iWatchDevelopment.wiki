@@ -21,6 +21,79 @@ Next, from the `WatchKit App` group, open up `Interface.storyboard`, select the 
 
 [![Delete SB Controller](media/Delete%20SB%20Controller.png)](https://youtu.be/nvHuUi4E5Kg)
 
+## Add WatchConnectivity Framework
+
+Open the project’s `General` settings and click the add button under `Linked Frameworks and Libraries`. Then enter `WatchConnectivity` and select the framework:
+
+[![Add WatchConnectivity FM](media/AddWatchConnectivityFM.png)](https://youtu.be/y2nPPtL_YuI)
+
+### Establish communication between iOS App and the WatchKit App
+
+#### Add a WCSession to FlightWatch iOS ViewController
+
+In the ViewController class, import the WatchConnectivity class and add a declaration to implement the WCSessionDelegate protocol:
+
+[![Add WSSession to iOS ViewController](media/AddWSSessionToiOSViewController.png)](https://youtu.be/AuK13L7e2LA)
+
+#### Create new FlightWatch FlightInterfaceController
+
+The origonal Watch ViewController was 'cleaned up' above.  Let's create a new one that is specialized for this app.
+
+##### Creating the FlightInterfaceController
+Right-click on the Watch Extension group in the Project Navigator and choose `New File…`. In the dialog that appears select `watchOS\Source\WatchKit Class` and click Next. Name the new class `FlightInterfaceController`, and make sure it’s subclassing `WKInterfaceController` and that Language is set to `Swift`.
+
+##### Specialize the FlightInterfaceController
+
+Now add the code that specializes the new controller for Flight operations and establishing communication with the iOS App:
+
+[![Add FlightInterfaceController](media/AddNewFlightInterfaceController.png)](https://youtu.be/0ZfxUej0PeA)
+
+
+```
+import WatchConnectivity
+
+class ViewController: UIViewController, WCSessionDelegate {
+```
+
+We’re not actually going to implement any of the WCSessionDelegate methods in this class, but we need to have a delegate to activate the session.
+
+Next, add a property to hold our WatchConnection session:
+
+```
+    var watchSession : WCSession?
+```
+Then initialize and activate this session in your viewDidLoad method:
+
+```
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Do any additional setup after loading the view, typically from a nib.
+
+        /*
+         * If this device can support a WatchConnectivity session,
+         * obtain a session and activate.
+         *
+         * It isn't usually recommended to put this in viewDidLoad, 
+         * we're only doing it here to keep the app simple
+         *
+         * Note: Even though we won't be receiving messages in the View Controller,
+         * we still need to supply a delegate to activate the session
+         */
+        if(WCSession.isSupported()){
+            watchSession = WCSession.defaultSession()
+            watchSession!.delegate = self
+            watchSession!.activateSession()
+        }
+    }
+```
+It’s important to note that activating the session in viewDidLoad can result in the session not being created if your app is launched in the background. Hence in real-world apps you would want to put this code on a path you can guarantee will be executed even if your app launches in the background.
+
+##### Add Flight.swift Module to FlightWatch WatchKit Extensions Group
+
+Download this [Flight.swift file](code/Flight.swift) to add to FlightWatch WatchKit Extensions Group.
+
+[![Add Flight Module](media/AddFlightModule.png)](https://youtu.be/xrPp5iBxVhA)
+
 ## Add Icon Asset
 
 Download this icon:
