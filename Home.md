@@ -14,8 +14,8 @@ The repository contains branches for each section in this tutorial. By working f
 
 # The iWatch Tutorial
 1. [Base Project Setup](BaseProjectSetup)
-1. [Add Initial Content](InitialContent) (`'master/origin'`)
-1. [Request Flight Data from iOS](RequestData) (`'master/origin'`)
+1. [Add Initial Content](InitialContent) (`'origin/master'`)
+1. [Request Flight Data from iOS](RequestData) (`'origin/PartTwo'`)
 
 **Tutorial Editors!** Although the tutorial 'Wiki' access on GitHub is adjacent to the code repository, the wiki content is actually an entirely separate repository. If you wish to leverage your favorite Markdown editor locally and offline, checkout the tutorial using this `git` address:
 

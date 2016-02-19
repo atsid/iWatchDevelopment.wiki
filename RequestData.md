@@ -1,4 +1,23 @@
-## Add WatchConnectivity Framework
+# Request Flight Data from iOS
+
+## Intro
+
+You may have experimented a bit in the previous section (Bravo, YOU!).  If you would like to start this section a known-to-work location that represents all the steps up to this point in the tutorial, checkout the `'origin/PartTwo'` branch from [iWatchDevelopment repository](https://github.com/atsid/iWatchDevelopment) This section of the tutorial assumes that base. 
+
+This section will setup the basic communication between the iOS app and the iWatch App. Each time the iWatch FlightWatch App activates, it will request a (random) different set of flight from the iOS App. A more dynamic interaction will follow in subsequent sections. This departs from the referenced tutorial that this tutorial is based. The reference demonstrates how to build data into the watch.  I wanted to avoid that precedence in favor of having all data requested from the iOS App by the watch when needed.  
+  
+## Go!
+
+### Sample Data
+
+We are going to simulate flight data mocking it into a JSON file for the iOS App to parse in and send to the watch.
+
+Download the [Flights.json](data/Flights.json) file and then drag it into the FlightWatch iOS Assents.xcassets folder:
+
+
+
+
+### Add WatchConnectivity Framework
 
 Open the project’s `General` settings and click the add button under `Linked Frameworks and Libraries`. Then enter `WatchConnectivity` and select the framework:
 
@@ -6,11 +25,11 @@ Open the project’s `General` settings and click the add button under `Linked F
 ![Add WatchConnectivity FM](media/AddWatchConnectivityFM.png)
 ](https://youtu.be/y2nPPtL_YuI)
 
-### Establish communication from iOS App to WatchKit App
+### Establish communication channels between iOS App and WatchKit App
 
-#### Add a WCSession to FlightWatch iOS ViewController
+#### Add a WCSession to FlightWatch iOS AppDelegate
 
-In the ViewController class, import the WatchConnectivity class and add a declaration to implement the WCSessionDelegate protocol:
+In the AppDelegate class, import the WatchConnectivity class and add a declaration to implement the WCSessionDelegate protocol:
 
 [
 ![Add WSSession to iOS ViewController](media/AddWSSessionToiOSViewController.png)
@@ -19,38 +38,71 @@ In the ViewController class, import the WatchConnectivity class and add a declar
 ```
 import WatchConnectivity
 
-class ViewController: UIViewController, WCSessionDelegate {
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate, WCSessionDelegate {
 ```
 
-We’re not actually going to implement any of the WCSessionDelegate methods in this class, but we need to have a delegate to activate the session.
-
-Next, add a property to hold our WatchConnection session:
+Just like you created a ```flight``` property and property observer in the previous section, you are going to create ```session``` property and a property observer that performs initialization on the session when it is created.  This fits nicely since the session isn't created until the iOS App is finished launching: 
 
 ```
-    var watchSession : WCSession?
-```
-Then initialize and activate this session in your viewDidLoad method:
-
-```
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        // Do any additional setup after loading the view, typically from a nib.
-
-        /*
-         * If this device can support a WatchConnectivity session,
-         * obtain a session and activate.
-         *
-         * It isn't usually recommended to put this in viewDidLoad, 
-         * we're only doing it here to keep the app simple
-         *
-         * Note: Even though we won't be receiving messages in the View Controller,
-         * we still need to supply a delegate to activate the session
-         */
-        if(WCSession.isSupported()){
-            watchSession = WCSession.defaultSession()
-            watchSession!.delegate = self
-            watchSession!.activateSession()
+    // Session property and it's observer.
+    var session: WCSession? {
+        didSet {
+            if (WCSession.isSupported()) {
+                if let session = session {
+                    session.delegate = self
+                    session.activateSession()
+                }
+            }
         }
     }
 ```
-It’s important to note that activating the session in viewDidLoad can result in the session not being created if your app is launched in the background. Hence in real-world apps you would want to put this code on a path you can guarantee will be executed even if your app launches in the background.
+
+The application() function is already available, just add the ```if (WCSession.isSupported())``` block to it.  Once the session property is assigned, the observer above does the rest:
+
+```
+    func application(application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool
+    {
+        // Override point for customization after application launch.
+        if (WCSession.isSupported()) {
+            session = WCSession.defaultSession()
+        }
+        return true
+    }
+```
+
+Great!  Gotta session.  On that session, the AppDelegate needs to respond to a request from the watch for data and send the flight data whenever the iOS App starts.
+
+## Update Application Context at iOS App Launch
+
+In the AppDelegate class, add to the following to the existing ```applicationDidBecomeActive()``` which will send the flight data read from the JSON file and update the context shared with watch.
+
+```
+    func applicationDidBecomeActive(application: UIApplication) {
+        // Restart any tasks that were paused (or not yet started) while the application
+        was inactive. If the application was previously in the background, optionally refresh the        user interface.
+        
+        if (WCSession.isSupported()){
+            let asset = NSDataAsset(name: "Flights", bundle: NSBundle.mainBundle())
+            do {
+                let json = try? NSJSONSerialization.JSONObjectWithData(asset!.data, options: NSJSONReadingOptions.AllowFragments),
+                initialFlightIndex = Int(arc4random_uniform(UInt32(14)))
+                
+                guard let flights = json as? NSArray
+                    else {
+                        return;
+                    }
+
+                // Update watch with flights and index into the flights for
+                // the initial flight to show on the watch.
+                try session?.updateApplicationContext([
+                    "flights" : flights,
+                    "initialFlightIndex" : initialFlightIndex])
+            }
+            catch let error as NSError {
+                NSLog("Updating the context failed: " + error.localizedDescription)
+            }
+        }
+    }
+```
