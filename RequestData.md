@@ -19,7 +19,13 @@ Download the [Flights.json](data/Flights.json) file and then drag it into the Fl
 
 ### Add Framework to Generate QR Codes
 
-When Xcode deals with pre-compiled Swift files, reconsider [Using Carthage](UsingCarthage)...  In the meantime, go to QRCode's GitHub, download zipped project.  In that project, snag the 3 swift files therein and drag them into the ```FlightWatch``` iOS project.
+When Xcode deals with pre-compiled Swift files, reconsider [Using Carthage](UsingCarthage)...  In the meantime, go to [QRCode's GitHub](https://github.com/aschuch/QRCode), download zipped project.  In that project, snag the 3 swift files therein and drag them into the ```FlightWatch``` iOS project.
+
+[
+![Add QRcode Swift Files](https://j.gifs.com/82o1kL.gif)
+](https://youtu.be/qIQXsH-DoC4)
+
+<iframe src="http://gifs.com/embed/82o1kL" frameborder="0" scrolling="no" width='422' height='270' style="-webkit-backface-visibility: hidden;-webkit-transform: scale(1);" ></iframe>
 
 ### Add WatchConnectivity Framework
 
